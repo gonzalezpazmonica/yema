@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- **Spec Y-VI-1 propuesta** ([`docs/specs/Y-VI-1.md`](docs/specs/Y-VI-1.md), PROPOSED, sin código): cierre con oráculo congelado, postcondiciones ejecutadas en `yema prueba` con resultado tipado, pin transitivo de scripts, red y entorno acotados en las órdenes y ancla de cola en la evidencia. Nace el índice `docs/specs/`.
 - **Órdenes aisladas por el kernel (Landlock)**: lo que la puerta deja ejecutar bajo contrato corre con lectura y escritura acotadas al ámbito (`nucleo/aislar.py`); sin Landlock no corre, salvo `ambito.aislamiento: "si_hay"`, que `yema resumen` muestra. Cierra el hallazgo L39: un script concedido leía cualquier fichero del disco.
 
 ## Sin publicar · 2026-10-29

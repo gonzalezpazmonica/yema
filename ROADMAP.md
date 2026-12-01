@@ -14,6 +14,7 @@ Primeros resultados en `docs/evaluacion.md` (tres tareas pequeñas, a ciegas): Y
 
 - 20 tareas reales del historial de Savia (PRs y arreglos recientes) en `evals/`, con métricas: tokens, tiempo de reloj, intervenciones humanas, defectos encontrados después.
 - Inventario A/B/C/D de Savia con coste en tokens.
+- Propuesta [Y-VI-1](docs/specs/Y-VI-1.md) (PROPOSED): que el cierre de un contrato ejecute sus postcondiciones en `yema prueba` contra un oráculo congelado en la aprobación. Se mide frente al cierre manual antes de adoptarla; si no reduce falsas aceptaciones, se queda en un aviso. Índice en [`docs/specs/`](docs/specs/README.md).
 - **Sale** cuando hay línea base de Savia y de Yema sobre las mismas tareas.
 - **Abandono**: Yema gasta más tokens que Savia para la misma calidad.
 
