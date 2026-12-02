@@ -1,5 +1,6 @@
 """Buzón entre Yema y Savia: mensajes con forma fija; un aprendizaje sin evidencia no se guarda."""
 import json
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -39,6 +40,14 @@ def dejar(m, carpeta):
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=True)
     sello = datetime.fromisoformat(m["ts"]).strftime("%Y%m%dT%H%M%S%f")
-    ruta = carpeta / f"{sello}-{m['tipo']}.json"
-    ruta.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return ruta, []
+    texto = json.dumps(m, ensure_ascii=False, indent=1) + "\n"
+    for _ in range(100):
+        # sufijo aleatorio + creación exclusiva: dos mensajes con el mismo ts nunca se pisan
+        ruta = carpeta / f"{sello}-{m['tipo']}-{uuid.uuid4().hex[:8]}.json"
+        try:
+            with open(ruta, "x", encoding="utf-8") as f:
+                f.write(texto)
+        except FileExistsError:
+            continue
+        return ruta, []
+    return None, ["no se pudo reservar un nombre único en el buzón"]

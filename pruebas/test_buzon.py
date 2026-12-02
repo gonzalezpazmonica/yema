@@ -65,6 +65,27 @@ class TestLeccion(unittest.TestCase):
         self.assertTrue(buzon.errores(m))
 
 
+class TestColision(Entorno):
+    def msg(self, cuerpo):
+        return {"de": "yema", "para": "savia", "tipo": "aviso",
+                "ts": "2026-11-26T10:00:00.123456+00:00", "cuerpo": cuerpo}
+
+    def test_mismo_ts_dos_ficheros(self):
+        carpeta = self.trabajo / "salida"
+        r1, e1 = buzon.dejar(self.msg("uno"), carpeta)
+        r2, e2 = buzon.dejar(self.msg("dos"), carpeta)
+        self.assertEqual((e1, e2), ([], []))
+        self.assertNotEqual(r1, r2)
+        self.assertEqual(len(list(carpeta.glob("*.json"))), 2)
+        self.assertEqual({json.loads(r.read_text())["cuerpo"] for r in (r1, r2)}, {"uno", "dos"})
+
+    def test_muchos_mismo_ts_no_pierden_ninguno(self):
+        carpeta = self.trabajo / "salida"
+        for i in range(50):
+            buzon.dejar(self.msg(f"m{i}"), carpeta)
+        self.assertEqual(len(list(carpeta.glob("*.json"))), 50)
+
+
 class TestAprende(Entorno):
     def setUp(self):
         super().setUp()
