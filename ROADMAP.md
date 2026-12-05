@@ -21,6 +21,11 @@ Primeros resultados en `docs/evaluacion.md` (tres tareas pequeñas, a ciegas): Y
 
 - Con un contrato aprobado, Yema avanza el trabajo pendiente de Space en ciclos largos, sin orquestadora que la vigile.
 - Hipótesis: H1 (se conserva el propósito), H3 (se reanuda bien tras cortes), H6 (el coste de formalizar compensa).
+- Para la próxima revisión de reanudación (propuesta del 2026-12-05, a partir de una revisión externa): una caída entre el efecto y su recibo no debe duplicar la acción. Al reanudar, Yema reconcilia con el sistema destino y, si no puede confirmar qué pasó, lo marca como incierto y no repite a ciegas. Con una operación simulada ya hay evidencia en `pruebas/test_codex_ejecutor.py`:
+  - `test_reconciliar_caida_tras_publicacion_y_conflicto` cubre la caída tras el efecto, sin duplicado, con `Incierto` ante conflicto y `aplicada` solo cuando el destino lo confirma;
+  - `test_reconciliar_ausente_no_reintenta` cubre el caso `no_aplicada` sin reintento.
+
+  Falta comprobarlo con un efecto real dentro de un contrato de F2. No hace falta una prueba nueva para el caso simulado.
 - **Sale** con al menos 3 ramas APTAS integradas por el procedimiento, evidencia íntegra y cero efectos fuera del contrato.
 - **Abandono**: la persona dedica más atención que con Savia, o la puerta bloquea trabajo legítimo más de lo que protege.
 
