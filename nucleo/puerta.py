@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from nucleo import aislar, contrato, evidencia, firma  # noqa: E402
+from nucleo import aislar, composicion, contrato, evidencia, firma  # noqa: E402
 
 INTERNAS = {"TodoWrite", "AskUserQuestion", "ToolSearch", "EnterPlanMode", "ExitPlanMode", "ListAgents", "Skill"}
 LECTURA = {"Read", "Glob", "Grep", "LS", "NotebookRead"}
@@ -39,22 +39,12 @@ NIVELES_ALTOS = ("N3", "N4")
 NIVEL_EN_NOTA = re.compile(r"^(?:confidentiality|confidencialidad|nivel)\s*:\s*(N[1-4]b?)\b", re.I | re.M)
 
 
-def _registro_cupulas(pol):
-    ruta = pol.get("registro_cupulas")
-    if not ruta:
-        return {}
-    try:
-        return json.loads(Path(os.path.expanduser(ruta)).read_text(encoding="utf-8")).get("domes", {})
-    except (OSError, ValueError):
-        return {}
-
-
 def nivel_alto_en_lectura(pol, cupula, ruta=None):
     """Alarma, no defensa principal: motivo si la cúpula o la nota son N3+; None si no.
 
     Si salta, busca por qué esa nota está en una cúpula legible; no amplíes la lista.
     """
-    registro = _registro_cupulas(pol)
+    registro = composicion.registro_cupulas(pol)
     d = registro.get(cupula)
     if not d:
         return None

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "composiciones": [
+    {
+      "id": "COMP-CUPULA-PUBLICAR",
+      "efectos": [["git-remoto", "publicar"]],
+      "si": {"cupula_desde": "N2", "repo_publico": true},
+      "motivo": "Lee una cúpula con información interna y puede subirla a un repositorio público: lo leído puede acabar publicado."
+    },
+    {
+      "id": "COMP-CUPULA-RED",
+      "efectos": [["red"]],
+      "si": {"cupula_desde": "N2"},
+      "motivo": "Lee una cúpula con información interna y puede usar la red: lo leído puede salir de la máquina."
+    },
+    {
+      "id": "COMP-RUTAS-EJECUTADAS",
+      "efectos": [["escribir"], ["git-remoto"]],
+      "si": {"escribe_en": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml",
+        ".github/actions/*.yml",
+        ".github/actions/*.yaml",
+        ".github/actions/*.sh",
+        ".github/actions/*.js",
+        ".github/actions/*.py",
+        ".gitlab-ci.yml",
+        "azure-pipelines*.yml",
+        ".githooks/pre-commit",
+        ".githooks/pre-push",
+        ".githooks/pre-merge-commit",
+        ".githooks/pre-rebase",
+        ".githooks/commit-msg",
+        ".githooks/prepare-commit-msg",
+        ".githooks/post-commit",
+        ".githooks/post-checkout",
+        ".githooks/post-merge",
+        ".githooks/post-rewrite",
+        ".husky/pre-commit",
+        ".husky/pre-push",
+        ".husky/pre-merge-commit",
+        ".husky/pre-rebase",
+        ".husky/commit-msg",
+        ".husky/prepare-commit-msg",
+        ".husky/post-commit",
+        ".husky/post-checkout",
+        ".husky/post-merge",
+        ".husky/post-rewrite",
+        ".git/hooks/pre-commit",
+        ".git/hooks/pre-push",
+        ".git/hooks/pre-merge-commit",
+        ".git/hooks/pre-rebase",
+        ".git/hooks/commit-msg",
+        ".git/hooks/prepare-commit-msg",
+        ".git/hooks/post-commit",
+        ".git/hooks/post-checkout",
+        ".git/hooks/post-merge",
+        ".git/hooks/post-rewrite"
+      ]},
+      "motivo": "Puede cambiar ficheros que otro sistema ejecuta (integración continua, hooks de git) y subirlos: ese código correría con los secretos de la integración continua."
+    }
+  ]
+}

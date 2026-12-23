@@ -9,6 +9,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from nucleo import composicion
+
 NIVELES = ("E0", "E1", "E2", "E3", "E4")
 EFECTOS = {"leer", "escribir", "borrar", "ejecutar", "red", "git-local", "git-remoto",
            "fusionar", "publicar", "delegar", "escribir-cupula"}
@@ -138,6 +140,9 @@ def transicion(c, nuevo, quien, motivo, politica, ahora=None):
             return c, "la ejecutora no puede aprobar su propio contrato"
         if quien not in politica.get("aprobadoras", []):
             return c, f"{quien} no tiene autoridad para aprobar"
+        combinadas = composicion.errores(c, politica, EFECTOS)
+        if combinadas:
+            return c, "; ".join(combinadas)
         n["autoridad"]["aprobacion"] = {"por": quien, "fecha": ahora.isoformat(), "huella": huella(c)}
     n["estado"] = nuevo
     n.setdefault("historial", []).append(
@@ -190,6 +195,7 @@ def resumen(c):
         lineas.append(f"Aislamiento: las órdenes solo leen {lee} y el sistema, y solo escriben en {amb.get('raiz')}"
                       + ("; si el kernel no admite Landlock, corren SIN AISLAR"
                          if amb.get("aislamiento") == "si_hay" else "; sin Landlock en el kernel, no corren"))
+    lineas += [f"Combinación de permisos aceptada {x['id']}: {x['motivo']}" for x in composicion.aceptadas(c)]
     post = [p.get("id", "") for p in c.get("condiciones", {}).get("post", [])]
     if post:
         lineas.append(f"Al cerrar demostrará: {', '.join(post)}")

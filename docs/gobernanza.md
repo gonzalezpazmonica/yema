@@ -24,6 +24,7 @@ Campos obligatorios: `id`, `version`, `estado`, `proposito`, `responsable`, `eje
 Opcionales: `contexto` (cúpulas permitidas, fuentes), `spec`, `condiciones` (`pre`, `invariantes`, `post`), `peticion` (las palabras exactas de la persona) y `requisitos` (`[{id: "S1", cita: "frase literal", post: ["id de postcondición"]}]`: cada requisito cita a la persona y apunta a cómo se demostrará; el validador rechaza citas vacías y postcondiciones inexistentes).
 - `ambito.pruebas` / `ambito.pruebas_editables`: los tests que ya existían y casan con `pruebas` no se pueden modificar salvo que estén en `pruebas_editables`. Los tests nuevos, sí.
 
+- `composiciones_aceptadas` (opcional): `[{id, motivo}]`. Ver «Combinaciones de permisos».
 - `ambito.raiz`: directorio absoluto donde se trabaja. `ambito.escritura` / `ambito.vetadas`: globs relativos.
 - `ambito.lectura` (opcional): carpetas absolutas, fuera de la raíz, que el contrato deja leer. `yema resumen` las enseña como «Puede leer además».
 - `autoridad.efectos` / `autoridad.prohibidos`: de `leer, escribir, borrar, ejecutar, red, git-local, git-remoto, fusionar, publicar, delegar, escribir-cupula`.
@@ -32,6 +33,24 @@ Opcionales: `contexto` (cúpulas permitidas, fuentes), `spec`, `condiciones` (`p
 - `recursos.efectos_max`: presupuesto de efectos materiales.
 
 Ejemplo: `ejemplos/contrato-ejemplo.json`. Los contratos reales viven en el estado privado `~/.yema/contratos/`, fuera del repo.
+
+## Combinaciones de permisos
+
+Permisos que por separado son legítimos pueden ser peligrosos juntos. `gobierno/composiciones.json` los lista y al aprobar (también en `yema validar`) se rechaza el contrato que caiga en uno sin declararlo en `composiciones_aceptadas`. La declaración entra en la huella y sale en `yema resumen`.
+
+| Id | Combinación |
+|---|---|
+| `COMP-CUPULA-PUBLICAR` | cúpula N2 o superior en `contexto.cupulas` + `git-remoto` o `publicar`, salvo `contexto.repo_visibilidad: "privado"` |
+| `COMP-CUPULA-RED` | cúpula N2 o superior + `red` |
+| `COMP-RUTAS-EJECUTADAS` | `escribir` en rutas que ejecuta la integración continua o un hook de git + `git-remoto` |
+
+Ante la duda cierra: sin visibilidad declarada el repositorio es público, y una cúpula fuera del registro cuenta como sensible.
+
+Es una lista mínima, no una garantía. Hoy no cubre:
+- La vigilancia en ejecución (lo que de verdad se ha leído antes de cada llamada): solo se mira lo que el contrato concede.
+- Las cúpulas de `cupulas_lectura` que el contrato no nombra.
+- Escribir código que después ejecuta una orden permitida: no se puede saber con precisión qué importa una orden.
+- Los contratos aprobados antes de que existiera la entrada.
 
 ## Ciclo de vida
 

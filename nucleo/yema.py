@@ -27,7 +27,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from nucleo import aislado, buzon, contrato, cuidado, evidencia, firma, puerta  # noqa: E402
+from nucleo import composicion, aislado, buzon, contrato, cuidado, evidencia, firma, puerta  # noqa: E402
 
 HUMANAS = {"aprobado", "activo"}
 VENTANA_TICKET_S = 300
@@ -95,7 +95,8 @@ def main(argv=None, raiz=None, tty=None):
     codigo, raiz = raiz, puerta.estado_de(raiz, pol)
 
     if a.orden == "validar":
-        e = contrato.errores(contrato.cargar(a.ruta))
+        c = contrato.cargar(a.ruta)
+        e = contrato.errores(c) or composicion.errores(c, pol, contrato.EFECTOS)
         print("\n".join(e) or "válido")
         return 1 if e else 0
     if a.orden == "admitir":

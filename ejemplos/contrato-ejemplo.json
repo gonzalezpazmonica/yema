@@ -38,6 +38,12 @@
       "apps/*/src/*.test.ts"
     ]
   },
+  "composiciones_aceptadas": [
+    {
+      "id": "COMP-CUPULA-RED",
+      "motivo": "la red hace falta para las dependencias; de la cúpula solo se leen reglas y specs que ya son públicas"
+    }
+  ],
   "autoridad": {
     "efectos": [
       "leer",

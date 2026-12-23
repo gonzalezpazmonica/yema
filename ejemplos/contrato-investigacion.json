@@ -23,6 +23,12 @@
     ],
     "vetadas": []
   },
+  "composiciones_aceptadas": [
+    {
+      "id": "COMP-CUPULA-RED",
+      "motivo": "investigar exige web y cúpulas; la persona revisa que las búsquedas no lleven contenido interno"
+    }
+  ],
   "autoridad": {
     "efectos": [
       "leer",

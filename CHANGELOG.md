@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- **Combinaciones de permisos** (SE-461 S1 y S2): `gobierno/composiciones.json` lista tres (cúpula interna + publicar en repositorio público, cúpula interna + red, escribir lo que ejecuta la integración continua o un hook + subirlo). Aprobar y `yema validar` las rechazan salvo `composiciones_aceptadas` con motivo, que se sella y se muestra en `yema resumen`. Los dos contratos de ejemplo la declaran. Aún no hay vigilancia en ejecución (S3).
 - **Órdenes aisladas por el kernel (Landlock)**: lo que la puerta deja ejecutar bajo contrato corre con lectura y escritura acotadas al ámbito (`nucleo/aislar.py`); sin Landlock no corre, salvo `ambito.aislamiento: "si_hay"`, que `yema resumen` muestra. Cierra el hallazgo L39: un script concedido leía cualquier fichero del disco.
 
 ## Sin publicar · 2026-10-29
