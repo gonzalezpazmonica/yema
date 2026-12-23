@@ -96,6 +96,11 @@ class TestEstatica(Composicion):
                 self.rechazado(self.contrato(**CASOS["COMP-CUPULA-PUBLICAR"], visibilidad=v),
                                "COMP-CUPULA-PUBLICAR")
 
+    def test_el_resumen_avisa_de_que_el_repositorio_se_declara_privado(self):
+        privado = self.contrato(**CASOS["COMP-CUPULA-PUBLICAR"], visibilidad="privado")
+        self.assertIn("declarado privado", contrato.resumen(privado))
+        self.assertNotIn("declarado privado", contrato.resumen(self.contrato(**CASOS["COMP-CUPULA-PUBLICAR"])))
+
     def test_publicar_cuenta_igual_que_git_remoto(self):
         self.rechazado(self.contrato(["leer", "publicar"], cupulas=["Interna"]), "COMP-CUPULA-PUBLICAR")
 

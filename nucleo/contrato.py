@@ -195,6 +195,8 @@ def resumen(c):
         lineas.append(f"Aislamiento: las órdenes solo leen {lee} y el sistema, y solo escriben en {amb.get('raiz')}"
                       + ("; si el kernel no admite Landlock, corren SIN AISLAR"
                          if amb.get("aislamiento") == "si_hay" else "; sin Landlock en el kernel, no corren"))
+    if isinstance(c.get("contexto"), dict) and c["contexto"].get("repo_visibilidad") == "privado":
+        lineas.append("Repositorio declarado privado (no se comprueba: confírmalo antes de aprobar)")
     lineas += [f"Combinación de permisos aceptada {x['id']}: {x['motivo']}" for x in composicion.aceptadas(c)]
     post = [p.get("id", "") for p in c.get("condiciones", {}).get("post", [])]
     if post:
