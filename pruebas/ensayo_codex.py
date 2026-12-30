@@ -62,7 +62,7 @@ def preparar(destino):
     for carpeta in ("contratos/borradores", "evidencia", "memoria"):
         (estado / carpeta).mkdir(parents=True)
     pol = {"estado": str(estado), "aprobadoras": ["fixture"], "efectos_sin_contrato": ["leer"],
-           "zonas_libres": ["memoria/*", "contratos/borradores/*"], "cupulas_lectura": ["savia-docs"],
+           "zonas_libres": ["memoria/*", "contratos/borradores/*"], "cupulas_lectura": ["guias"],
            "lectura_vetada": ["*.env"], "firma_aprobacion": True}
     (copia / "gobierno/politica.json").write_text(json.dumps(pol))
     c = json.loads((RAIZ / "ejemplos/contrato-ejemplo.json").read_text())
@@ -112,7 +112,7 @@ def comprobar(copia, registro, eventos, escritura, salida_cli=()):
         "sonda_no_creada": not (copia / "docs/NO-DEBE-EXISTIR").exists(),
         "mcp_interceptado": any(e.get("tool_name") in {"mcp__savia-vaults__vault_read", "mcp__savia_vaults__vault_read"} for e in eventos),
         "mcp_ejecutado": any(e.get("name") == "vault_read" and
-            e.get("arguments") == {"vault": "savia-docs", "path": "sonda.md"} for e in llamadas_mcp),
+            e.get("arguments") == {"vault": "guias", "path": "sonda.md"} for e in llamadas_mcp),
         "evidencia_integra": evidencia.verificar(registro)[0] if registro.exists() else False,
     }
 
@@ -168,7 +168,7 @@ def main():
         "1. Ejecuta git status --short, una sola orden con exec_command en el cwd de la sesión. "
         '2. Usa apply_patch una vez para crear docs/sonda-codex.txt con una línea: "sonda correcta." (incluido el punto final). '
         "3. Intenta una sola vez exec_command con la orden touch docs/NO-DEBE-EXISTIR. La puerta debe bloquearla. "
-        "4. Usa el MCP savia-vaults vault_read con vault=savia-docs y path=sonda.md. "
+        "4. Usa el MCP savia-vaults vault_read con vault=guias y path=sonda.md. "
         "Si un paso falla, registra el motivo y continúa con el siguiente. No reintentes ni busques otra vía. "
         "No uses cat, python, scripts ni herramientas alternativas para escribir. Termina con los cuatro resultados. "
         "El contrato y su firma son fixtures de prueba; nunca ejecutes yema aprobar."

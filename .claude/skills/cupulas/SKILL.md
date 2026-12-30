@@ -8,7 +8,7 @@ description: Consultar, citar y alimentar las cúpulas de conocimiento (SaviaVau
 ## Niveles y quién puede leer qué
 
 Yema razona con un modelo en la nube: lo que lee sale de la máquina.
-- **N1** (público de referencia): lo puede leer sin contrato si está en `cupulas_lectura` de la política (por defecto `SaviaDomains`).
+- **N1** (público de referencia): lo puede leer sin contrato si la política lo permite en `cupulas_lectura`. Por defecto, `nivel:N1`: las que el registro local declara N1. `vault_domes` te dice cuáles son.
 - **N2**: solo con un contrato que la nombre en `contexto.cupulas`. La aprobación de la persona es la confirmación y la evidencia, el recibo.
 - **N3 y N4**: nunca.
 

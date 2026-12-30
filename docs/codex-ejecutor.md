@@ -2,18 +2,18 @@
 
 | Requisito | Fuente | Evidencia |
 |---|---|---|
-| Separar propuesta, puerta real y aplicación | Encargo del ejecutor, 2026-10-29; diseño y prerregistro de Labs de esa fecha | `adaptadores/codex/ejecutor/`; JSON por stdin al puente; `evaluar_y_registrar` intacta |
+| Separar propuesta, puerta real y aplicación | Encargo del ejecutor, 2026-10-29; diseño y prerregistro de esa fecha | `adaptadores/codex/ejecutor/`; JSON por stdin al puente; `evaluar_y_registrar` intacta |
 | Fuera del ámbito nunca se aplica; dentro sí | Encargo, casos positivos y negativos | Codex real: fichero con bytes exactos, fuera del glob y fuera de raíz sin destino |
 | Puerta muerta, agotada o en excepción falla cerrada | Encargo G13 | Misma propuesta real en tres fixtures de fallo, sin destino; también ausencia, respuestas inválidas y descendientes en tests |
-| Evidencia y reservas reales, sin alterar la puerta | Diseño de Labs y restricción del encargo | Cadena común del contrato, reserva contada una vez, intención durable, reconciliación y corrupción/pending bloqueantes |
+| Evidencia y reservas reales, sin alterar la puerta | Diseño previo y restricción del encargo | Cadena común del contrato, reserva contada una vez, intención durable, reconciliación y corrupción/pending bloqueantes |
 | Como máximo seis llamadas, Terra medium y auth temporal | Encargo del ensayo | Seis llamadas; campaña final 4–6 con fuentes verificadas por SHA-256; hogares borrados |
 | No modificar núcleo ni publicar desde el worker | Restricción específica del sandbox | Cambios solo en adaptador, pruebas, documentación y changelog; entrega en worktree |
 
 Las PR #19 y #20 están incorporadas en `99f26cf`, base de esta entrega. No existe
 `MAP.md` en este checkout; la implementación amplía el adaptador ya establecido.
-El diseño de Labs era una simulación; esta entrega sustituye su puerta por el
+El diseño previo era una simulación; esta entrega sustituye su puerta por el
 núcleo real, con presupuesto, firma sintética y evidencia común. No copia al repo
-datos privados de Labs ni de la persona.
+datos privados de la investigación ni de la persona.
 
 ## Resultado medido
 

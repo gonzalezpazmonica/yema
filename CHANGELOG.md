@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- **La política no nombra ninguna cúpula**: `cupulas_lectura` admite `nivel:N1`, que permite leer sin contrato las que el registro local (`savia-vaults.domes.json`) declara N1. Ningún otro nivel vale, y sin registro no abre nada. Al cambiar la política, los contratos vigentes hay que volver a aprobarlos.
 - **Órdenes aisladas por el kernel (Landlock)**: lo que la puerta deja ejecutar bajo contrato corre con lectura y escritura acotadas al ámbito (`nucleo/aislar.py`); sin Landlock no corre, salvo `ambito.aislamiento: "si_hay"`, que `yema resumen` muestra. Cierra el hallazgo L39: un script concedido leía cualquier fichero del disco.
 
 ## Sin publicar · 2026-10-29

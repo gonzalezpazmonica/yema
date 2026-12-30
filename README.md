@@ -3,7 +3,7 @@
 **Yema es una compañera de trabajo con IA que hace trabajo largo y real —código, integraciones, informes, mantenimiento— dentro de contratos que aprueba una persona.**
 Hablas con ella con naturalidad. Ella entiende qué quieres, te propone un contrato en lenguaje llano, lo apruebas con un «sí» y trabaja horas sin que tengas que vigilarla, con límites que no dependen de su buena voluntad.
 
-Es hija de [Savia](https://github.com/gonzalezpazmonica/savia), la PM con IA, y nace para tomar su relevo: hacer lo mismo con menos tokens, menos ruido y más autonomía, sin perder nunca de vista quién decide.
+Es hija de Savia, la PM con IA, y nace para tomar su relevo: hacer lo mismo con menos tokens, menos ruido y más autonomía, sin perder nunca de vista quién decide.
 
 > Una especificación dice qué se espera. Un contrato dice qué está autorizado a ocurrir, por quién, con qué límites y hasta cuándo.
 
@@ -33,14 +33,14 @@ No hace falta aprender comandos. Se le habla como a una colega.
 
 **Pedir trabajo**
 
-> **Tú:** Yema, quiero que integres las ramas revisadas de Space y que mires por qué falla el test del enlace N2.
+> **Tú:** Yema, quiero que integres las ramas revisadas del cliente y que mires por qué falla el test del enlace N2.
 >
-> **Yema:** Para eso necesito un contrato: escribir en el repo de Space, compilar y probar, y fusionar ramas `agent/*` en la principal local. Sin publicar ni tocar el remoto. Te lo dejo así:
+> **Yema:** Para eso necesito un contrato: escribir en el repo del cliente, compilar y probar, y fusionar ramas `agent/*` en la principal local. Sin publicar ni tocar el remoto. Te lo dejo así:
 >
 > ```
 > Contrato C-0002 v1 · nivel E2 · huella 3fa9c210
 > Para qué: integrar ramas APTAS y buscar la causa raíz del flake N2
-> Dónde: ~/savia-space
+> Dónde: ~/cliente
 > Puede: leer, escribir, ejecutar, git-local, fusionar
 > Órdenes: cargo test; cargo clippy; git merge --no-ff agent/*; …
 > No puede: git-remoto, publicar
@@ -183,7 +183,7 @@ Ver [`docs/cuidado.md`](docs/cuidado.md).
                  │ falla cerrado        │──► recibo encadenado (evidencia)
                  └─────────────────────┘
                            │
-       repo de trabajo · cúpulas (MCP) · buzón con Savia · Savia Space (casa)
+       repo de trabajo · cúpulas (MCP) · buzón con Savia
 ```
 
 - **Repo público** (`/`): código, documentos, ejemplos.
@@ -208,7 +208,6 @@ Detalle en [`docs/arquitectura.md`](docs/arquitectura.md).
 | [`docs/criterio.md`](docs/criterio.md) | Cómo decide, cuándo para, lecciones heredadas |
 | [`docs/capacidades.md`](docs/capacidades.md) | Qué sabe hacer hoy y qué nunca |
 | [`docs/comunicacion.md`](docs/comunicacion.md) | Persona, Savia (buzón) y cúpulas |
-| [`docs/casa-space.md`](docs/casa-space.md) | Savia Space, la casa |
 | [`docs/poda.md`](docs/poda.md) | Qué heredó de Savia y con qué criterio |
 | [`docs/evaluacion.md`](docs/evaluacion.md) | Evaluación a ciegas frente a Savia y lecciones |
 | [`ALMA.md`](ALMA.md) | Nombre, linaje, valores, voz |
@@ -224,7 +223,7 @@ Detalle en [`docs/arquitectura.md`](docs/arquitectura.md).
 
 **¿Puede Yema saltarse la puerta?** No por diseño ni en las pruebas que tenemos. Si encuentras una forma, es un fallo de seguridad: ver [`docs/seguridad.md`](docs/seguridad.md).
 
-**¿Funciona sin Claude Code?** El núcleo sí; hace falta un arnés que pase cada herramienta por el hook. El destino es Savia Space.
+**¿Funciona sin Claude Code?** El núcleo sí; hace falta un arnés que pase cada herramienta por el hook. El destino es una aplicación propia, todavía en obras.
 
 **¿Sustituye ya a Savia?** Todavía no en todo. [`docs/relevo.md`](docs/relevo.md) dice qué cubre hoy, qué cubre usando a Savia como herramienta y qué falta.
 

@@ -60,7 +60,7 @@ borrador → cuestionado → candidato → en_revision → aprobado → aprovisi
 
 ## Límites conocidos de la v0 (honestidad)
 
-- Una orden permitida puede hacer más de lo que su nombre sugiere (`python3 -m unittest` ejecuta código del repo). Corre bajo Landlock: el kernel solo le deja leer el ámbito, sus carpetas de lectura y el sistema, y escribir en el ámbito. Sigue teniendo red, y git, npm, cargo y pip no se aíslan. La frontera completa es el sandbox del modo mediado de Space.
+- Una orden permitida puede hacer más de lo que su nombre sugiere (`python3 -m unittest` ejecuta código del repo). Corre bajo Landlock: el kernel solo le deja leer el ámbito, sus carpetas de lectura y el sistema, y escribir en el ámbito. Sigue teniendo red, y git, npm, cargo y pip no se aíslan. La frontera completa es un sandbox del sistema operativo.
 - La puerta solo ve lo que el arnés le enseña. Si el arnés no pasa una herramienta por el hook, no la controla.
 - El diálogo y la terminal prueban que alguien con acceso a la sesión contestó, no quién. La firma llega en la v1.
 - El presupuesto cuenta efectos, no tokens: el arnés no expone el consumo al hook.
@@ -74,7 +74,7 @@ Con `firma_aprobacion: true` en la política, aprobar no basta con cambiar el es
 
 La agente no puede leer el secreto: la puerta veta cualquier ruta bajo `llaves/`, también con comodines y con Grep sobre una carpeta que la contenga. Tampoco puede escribirlo, porque está fuera de las zonas libres. Así que no puede fabricar un contrato «aprobado» editando el JSON aunque encontrara la manera.
 
-Sigue sin cubrir lo que pase fuera de la puerta, como un proceso con acceso al disco. La firma con la clave de la persona o de Space queda para la mudanza (F3).
+Sigue sin cubrir lo que pase fuera de la puerta, como un proceso con acceso al disco. La firma con la clave de la persona o de la aplicación queda para la mudanza (F3).
 
 Al activar la firma, los contratos aprobados antes dejan de valer y hay que volver a aprobarlos.
 

@@ -242,7 +242,7 @@ class TestPuerta(Entorno):
         self.assertFalse(self.decide("WebFetch", {"url": "https://x.org/?q=ProyectoSecreto", "prompt": "p"})[0])
 
     def test_cupulas_con_el_parametro_vault_del_servidor(self):
-        ok, motivo, efecto = self.decide("mcp__savia-vaults__vault_search", {"query": "x", "vault": "savia-docs"})
+        ok, motivo, efecto = self.decide("mcp__savia-vaults__vault_search", {"query": "x", "vault": "guias"})
         self.assertTrue(ok, motivo)
         self.assertEqual(efecto, "leer-conocido")  # permitida por la política: la puerta la concede al arnés
         self.assertFalse(self.decide("mcp__savia-vaults__vault_search", {"query": "x", "vault": "CupulaPrivada"})[0])
@@ -292,11 +292,11 @@ class TestPuerta(Entorno):
 
     def test_cupula_escritura_requiere_efecto(self):
         self.activar(aprobado(self.trabajo))
-        self.assertTrue(self.decide("mcp__savia-vaults__vault_search", {"query": "x", "dome": "savia-docs"})[0])
+        self.assertTrue(self.decide("mcp__savia-vaults__vault_search", {"query": "x", "dome": "guias"})[0])
         self.assertFalse(self.decide("mcp__savia-vaults__vault_write", {"path": "x"})[0])
 
     def test_cupulas_solo_por_nombre_permitido(self):
-        self.assertTrue(self.decide("mcp__savia-vaults__vault_read", {"dome": "savia-docs", "path": "a.md"})[0])
+        self.assertTrue(self.decide("mcp__savia-vaults__vault_read", {"dome": "guias", "path": "a.md"})[0])
         self.assertFalse(self.decide("mcp__savia-vaults__vault_search", {"query": "x"})[0])
         self.assertFalse(self.decide("mcp__savia-vaults__vault_read", {"dome": "CupulaPrivada", "path": "a.md"})[0])
         c = aprobado(self.trabajo)

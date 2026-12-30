@@ -21,7 +21,7 @@ def politica():
         "aprobadoras": ["operadora"],
         "efectos_sin_contrato": ["leer"],
         "zonas_libres": ["contratos/borradores/*", "buzon/salida/*", "memoria/*"],
-        "cupulas_lectura": ["savia-docs", "SaviaLearning"],
+        "cupulas_lectura": ["guias", "lecciones"],
         "lectura_vetada": ["~/.ssh/*", "~/.savia/confidentiality-key", "*.env"],
     }
 

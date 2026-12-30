@@ -33,7 +33,7 @@ class TestCiego(unittest.TestCase):
             t = Path(t)
             for sis in ("savia", "yema"):
                 (t / "runs" / sis).mkdir(parents=True)
-                (t / "runs" / sis / "1.md").write_text(f"Soy {sis.capitalize()} y usé SaviaDomains")
+                (t / "runs" / sis / "1.md").write_text(f"Soy {sis.capitalize()} y usé referencia")
             ciego.anonimizar(t / "runs", t / "ciego", t / "mapa.json", tarea="D")
             for p in (t / "ciego").iterdir():
                 texto = p.read_text()

@@ -17,14 +17,14 @@ Primeros resultados en `docs/evaluacion.md` (tres tareas pequeñas, a ciegas): Y
 - **Sale** cuando hay línea base de Savia y de Yema sobre las mismas tareas.
 - **Abandono**: Yema gasta más tokens que Savia para la misma calidad.
 
-## F2 · Primer contrato real en Savia Space
+## F2 · Primer contrato real
 
-- Con un contrato aprobado, Yema avanza el trabajo pendiente de Space en ciclos largos, sin orquestadora que la vigile.
+- Con un contrato aprobado, Yema avanza el trabajo pendiente de un proyecto en ciclos largos, sin orquestadora que la vigile.
 - Hipótesis: H1 (se conserva el propósito), H3 (se reanuda bien tras cortes), H6 (el coste de formalizar compensa).
 - **Sale** con al menos 3 ramas APTAS integradas por el procedimiento, evidencia íntegra y cero efectos fuera del contrato.
 - **Abandono**: la persona dedica más atención que con Savia, o la puerta bloquea trabajo legítimo más de lo que protege.
 
-## F3 · Mudanza a Space
+## F3 · Mudanza a la aplicación propia
 
 - Contrato de Yema ↔ orden y envolvente de Soul; puerta ↔ sandbox y deny-list del modo mediado; evidencia ↔ recibos firmados.
 - Aprobación de contratos desde la app móvil (sustituye la terminal interactiva).
@@ -32,7 +32,7 @@ Primeros resultados en `docs/evaluacion.md` (tres tareas pequeñas, a ciegas): Y
 
 ## F4 · Autenticidad (v1 del contrato)
 
-- Aprobación firmada (clave de la persona o de la instancia de Space), verificada por la puerta.
+- Aprobación firmada (clave de la persona o de la instancia de la aplicación), verificada por la puerta.
 - Contratos subordinados: delegar sin superar la autoridad del padre.
 - Presupuesto en tokens cuando el arnés lo exponga.
 
