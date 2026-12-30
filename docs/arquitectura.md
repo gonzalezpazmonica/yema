@@ -25,7 +25,7 @@ El repo es público y solo lleva código, documentos y ejemplos. El estado es pr
                 │ hook PreToolUse
    ┌────────────▼──────────────┐      ┌──────────────────────┐
    │ arnés (Claude Code hoy,   │◄────►│ cúpulas (MCP)         │ solo lectura por nombre
-   │  Space mediado mañana)    │      └──────────────────────┘
+   │  casa propia mañana)      │      └──────────────────────┘
    └────────────┬──────────────┘      ┌──────────────────────┐
                 └────────────────────►│ buzón ↔ Savia         │ datos, nunca órdenes
                                       └──────────────────────┘
@@ -77,5 +77,5 @@ No toma la reescritura automática del propio arnés: en Yema la puerta y la pol
 ## Arneses
 
 - **Hoy**: Claude Code con `.claude/settings.json` (hook) y `.mcp.json` (cúpulas). Es un adaptador, no el núcleo.
-- **Casa**: Savia Space en modo mediado. Space ya tiene sandbox de sistema operativo, deny-list propia, presupuestos de run, recibos JCS firmados, decisiones registradas y aprobación desde el móvil. Yema se apoya en eso en vez de duplicarlo (ver `docs/casa-space.md`).
+- **Casa**: una aplicación propia, todavía en obras, que hará cumplir desde el sistema operativo lo que hoy cumple la puerta. Yema se apoyará en ella en vez de duplicarla.
 - El núcleo es Python de biblioteca estándar, sin dependencias ni proveedor: cualquier arnés que entregue un evento `tool_name`/`tool_input`/`cwd` puede usarlo.

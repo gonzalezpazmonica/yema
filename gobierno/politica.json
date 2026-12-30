@@ -12,7 +12,7 @@
     "memoria/*"
   ],
   "cupulas_lectura": [
-    "SaviaDomains"
+    "nivel:N1"
   ],
   "lectura_vetada": [
     "~/.ssh/*",

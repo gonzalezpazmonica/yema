@@ -19,7 +19,7 @@ Cada «nunca» tiene una prueba que intenta hacerlo (`pruebas/`), y se comprueba
 
 - El aislamiento cubre ficheros, no la red: una orden concedida aún puede conectarse fuera.
 - Solo se aíslan las órdenes de efecto `ejecutar`. git y las órdenes de red (npm, cargo, pip…) corren sin aislar; un hook de git que escriba una orden aislada dentro del ámbito correría fuera de la caja en el siguiente `git commit`.
-- El entorno (variables) se hereda tal cual. El destino sigue siendo el sandbox de Savia Space.
+- El entorno (variables) se hereda tal cual. El destino sigue siendo un sandbox del sistema operativo.
 - La puerta solo ve lo que el arnés le pasa.
 - El diálogo de permisos vale lo que valga el arnés; en modos que no preguntan, aprobar se deniega.
 - El ticket prueba que se preguntó, no quién contestó.

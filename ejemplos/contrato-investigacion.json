@@ -8,8 +8,8 @@
   "nivel": "E1",
   "contexto": {
     "cupulas": [
-      "SaviaDomains",
-      "savia-docs"
+      "referencia",
+      "guias"
     ],
     "fuentes": [
       "web pública",

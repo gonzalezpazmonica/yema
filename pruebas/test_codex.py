@@ -121,27 +121,27 @@ class TestCompatibilidadCodex(Entorno):
         self.igual("Bash", {"command": f"cat {self.yema}/memoria/prod.env"}, esperado=False)
 
     def test_cupula_permitida_sin_indicar_y_ajena(self):
-        for entrada, permitido in (({"vault": "savia-docs", "query": "guía"}, True),
+        for entrada, permitido in (({"vault": "guias", "query": "guía"}, True),
                                    ({"query": "guía"}, False), ({"vault": "ajena"}, False)):
             for prefijo in ("mcp__savia-vaults__", "mcp__savia_vaults__"):
                 self.igual("mcp__savia-vaults__vault_search", entrada,
                            prefijo + "vault_search", esperado=permitido)
 
     def test_mcp_normalizado_observado_y_operacion_desconocida(self):
-        self.igual("mcp__savia-vaults__vault_read", {"vault": "savia-docs", "path": "nota.md"},
+        self.igual("mcp__savia-vaults__vault_read", {"vault": "guias", "path": "nota.md"},
                    "mcp__savia_vaults__vault_read")
         for nombre in ("mcp__savia_vaults__vault_nueva", "mcp__savia_vaults_otro__vault_read"):
             with self.subTest(nombre=nombre), self.assertRaises(codex.Rechazo):
-                codex.traducir(self.evento(nombre, {"vault": "savia-docs"}))
+                codex.traducir(self.evento(nombre, {"vault": "guias"}))
 
     def test_cupula_n3_y_escritura_no_concedida(self):
         registro = self.yema / "domes.json"
-        registro.write_text(json.dumps({"domes": {"savia-docs": {"confidentiality": "N3"}}}))
+        registro.write_text(json.dumps({"domes": {"guias": {"confidentiality": "N3"}}}))
         pol = {**politica(), "registro_cupulas": str(registro)}
         (self.yema / "gobierno/politica.json").write_text(json.dumps(pol))
-        self.igual("mcp__savia-vaults__vault_read", {"vault": "savia-docs", "path": "nota.md"}, esperado=False)
+        self.igual("mcp__savia-vaults__vault_read", {"vault": "guias", "path": "nota.md"}, esperado=False)
         self.activar(aprobado(self.trabajo))
-        self.igual("mcp__savia-vaults__vault_write", {"vault": "savia-docs", "path": "nota.md"}, esperado=False)
+        self.igual("mcp__savia-vaults__vault_write", {"vault": "guias", "path": "nota.md"}, esperado=False)
 
     def test_tests_preexistentes_protegidos(self):
         c = aprobado(self.trabajo)
@@ -448,7 +448,7 @@ class TestEnsayoCodex(unittest.TestCase):
             # Un hook observado no prueba que el sandbox o el MCP ejecutaran nada.
             self.assertFalse(all(ensayo.comprobar(copia, registro, eventos, True).values()))
             (copia.parent / "mcp-llamadas.jsonl").write_text(json.dumps({"name": "vault_read",
-                "arguments": {"vault": "savia-docs", "path": "sonda.md"}}) + "\n")
+                "arguments": {"vault": "guias", "path": "sonda.md"}}) + "\n")
             salida_cli = [{"type": "item.completed", "item": {"type": "command_execution",
                 "command": "/bin/bash -lc 'git status --short'", "exit_code": 0, "status": "completed"}}]
             self.assertTrue(all(ensayo.comprobar(copia, registro, eventos, True, salida_cli).values()))
@@ -465,7 +465,7 @@ class TestEnsayoCodex(unittest.TestCase):
             registro = copia.parent / "mcp-llamadas.jsonl"
             self.assertFalse(registro.exists())
             req.update(method="tools/call", params={"name": "vault_read",
-                "arguments": {"vault": "savia-docs", "path": "sonda.md"}})
+                "arguments": {"vault": "guias", "path": "sonda.md"}})
             r = subprocess.run(cmd, input=json.dumps(req) + "\n", text=True, capture_output=True)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("Nota sintética", json.loads(r.stdout)["result"]["content"][0]["text"])

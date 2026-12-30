@@ -49,6 +49,12 @@ def _registro_cupulas(pol):
         return {}
 
 
+def legible_por_nivel(pol, cupula):
+    """«nivel:N1» en `cupulas_lectura` permite las que el registro local declara N1, sin nombrarlas aquí. Ningún otro nivel vale."""
+    d = _registro_cupulas(pol).get(cupula) if cupula else None
+    return bool(d) and "nivel:N1" in pol.get("cupulas_lectura", []) and str(d.get("confidentiality", "")).strip().upper() == "N1"
+
+
 def nivel_alto_en_lectura(pol, cupula, ruta=None):
     """Alarma, no defensa principal: motivo si la cúpula o la nota son N3+; None si no.
 
@@ -947,8 +953,8 @@ def _decidir(ev, raiz, ahora=None):
         if herr.split("__")[-1] in CUPULA_METADATOS:
             return True, "", LECTURA_CONOCIDA  # solo nombres y niveles, ningún contenido
         # Sin cúpula explícita el servidor asume N2: Yema razona en la nube y no la lee.
-        permitidas = set(pol.get("cupulas_lectura", [])) | set((c or {}).get("contexto", {}).get("cupulas", []))
-        if cupula_de(entrada) not in permitidas:
+        permitidas = {n for n in [*pol.get("cupulas_lectura", []), *(c or {}).get("contexto", {}).get("cupulas", [])] if not str(n).startswith("nivel:")}
+        if cupula_de(entrada) not in permitidas and not legible_por_nivel(pol, cupula_de(entrada)):
             return False, f"cúpula no permitida o sin indicar: {cupula_de(entrada)!r}", efecto
         alto = nivel_alto_en_lectura(pol, cupula_de(entrada), entrada.get("path"))
         if alto:
